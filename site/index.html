@@ -6,7 +6,7 @@
 @font-face{font-family:'Jameel Noori Nastaleeq';src:url(fonts/f0.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Al Majeed Quranic Font';src:url(fonts/f1.ttf) format('truetype');font-weight:400;font-display:swap}
 :root{--bg:#f6f3ea;--card:#fffdf7;--ink:#1d2a24;--mute:#7a8579;--line:#e4dfd0;--acc:#1f5a43;--acc2:#d9ebe1;--gold:#b08a2e;--bad:#b4442f;--on:#fff;
---ur:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Noto Naskh Arabic',serif;--ar:'Al Majeed Quranic Font','Noto Naskh Arabic',serif;--ui:system-ui,sans-serif}
+--ur:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Noto Naskh Arabic',serif;--ar:'Al Majeed Quranic Font','Noto Naskh Arabic',serif;--ui:'Jameel Noori Nastaleeq',system-ui,sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1713;--card:#16211b;--ink:#e8efe9;--mute:#8d9b91;--line:#263329;--acc:#5fbf93;--acc2:#1d3a2c;--gold:#d3ad55;--bad:#e07a62}}
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--ink);font:16px/2 var(--ur);display:flex;justify-content:center}
 .app{width:100%;max-width:520px;height:100%;display:flex;flex-direction:column}
@@ -97,6 +97,11 @@ main{flex:1;overflow-y:auto;padding:4px 18px 24px}
 .gear{position:fixed;top:10px;left:10px;z-index:20;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--acc);font:20px/1 var(--ui);cursor:pointer}
 #sheet{position:fixed;inset:0;z-index:30}.sbk{position:absolute;inset:0;background:rgba(0,0,0,.5)}
 .spn{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--bg);border-radius:0 0 22px 22px;padding:14px 18px 18px;max-height:92%;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+
+.vt{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.vt button{border:0;background:transparent;color:var(--mute);font:600 13px var(--ui);padding:7px 14px;cursor:pointer}.vt button[aria-selected=true]{background:var(--acc);color:var(--on)}
+
+#dn{display:flex;align-items:center;justify-content:center;gap:10px}.tk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;font:700 15px/1 system-ui;font-style:normal;opacity:.9}.tk.on{background:var(--on);color:var(--acc);border-color:var(--on)}
+.src{font-size:13.5px!important;line-height:2.1!important}.sub{font-size:14px!important}.tool>span{font-size:14px!important}.ref,.pos,.meta{font-size:14px!important}.chips button{font-size:15px!important}.pt div{font-size:13px!important}.vt button{font-size:15px!important}.bdg{font-size:13px!important}
 </style></head><body><div id="home"></div><div class="app" id="appA" hidden>
 <header><button class="bk" data-go="" aria-label="ہوم">›</button><div class="ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="arc" cx="24" cy="24" r="20" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="125.7"/></svg><b id="pct">0</b></div>
 <div><h1>علیکم بسنتی</h1><div class="sub" id="sub"></div></div></header>
@@ -115,7 +120,7 @@ const METHODS={karachi:["کراچی (جامعہ علوم اسلامیہ)",18,18]
 const GN={wake:"جاگنا اور تہجد",taharat:"طہارت و وضو",masjid:"مسجد و نماز",after:"نماز کے بعد",fajr:"فجر کے بعد",subah:"صبح کے کام",chasht:"چاشت",khana:"کھانا",pani:"پانی",zuhr:"ظہر",asr:"عصر",maghrib:"مغرب",isha:"عشاء و گھر",raat:"رات و سونا",daybhar:"دن بھر"};
 const GO=Object.keys(GN);
 const DEF={ci:0,lat:24.8607,lon:67.0011,tz:"Asia/Karachi",city:"کراچی",method:"karachi",asr:2,off:0,work:true,leave:"08:30",back:"18:00",bf:["07:00","09:00"],bfo:["11:00","12:00"],ln:["13:00","14:00"],lno:["13:00","14:00"],dn:"auto",dnf:["20:00","22:00"],sl:"auto",slt:"22:30",tj:true};
-let S=Object.assign({},DEF),done={},mode="now",fmt="list",tabF="سب",idx=0,aidx=0,mq={};
+let S=Object.assign({},DEF),done={},mode="now",fmt=(function(){try{return localStorage.getItem("abs-fmt")==="card"?"card":"list"}catch(_){return"list"}})(),tabF="سب",idx=0,aidx=0,mq={};
 const SK="abs-settings",DK=()=>"abs-"+dayKey();
 try{const x=JSON.parse(localStorage.getItem(SK)||"null");if(x)S=Object.assign({},DEF,x)}catch(e){}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S));localStorage.setItem(DK(),JSON.stringify(done));localStorage.setItem("abs-mq",JSON.stringify(mq))}catch(e){}};
@@ -204,14 +209,14 @@ function chipsHtml(P){
  return'<div class="chips">'+tabs.map(t=>{const l=inTab(P,t).filter(isT);const dn=l.filter(o=>done[K(o)]).length;return'<button data-t="'+t+'" aria-selected="'+(t===tabF)+'">'+t+' <small style="font:11px var(--ui);opacity:.8">'+nf(dn)+"/"+nf(l.length)+"</small></button>"}).join("")+"</div>"}
 function cardHtml(o,pos,tot,tag){
  return'<div class="card" id="card"><div class="meta"><span class="tag">'+tag+'</span><span>'+o.s+'</span></div><div class="txt">'+o.t+badge(o)+"</div>"+duaHtml(o)+'<div class="ref">'+refS(o)+"</div></div>"+
- '<div class="ctl"><button id="nx">اگلی ›</button><button class="go'+(done[K(o)]?" dn":"")+'" id="dn">'+(done[K(o)]?"✓ ہو گئی":"کر لی")+'</button><button id="pv">‹ پچھلی</button></div><div class="pos">'+nf(pos)+" / "+nf(tot)+"</div>"}
+ '<div class="ctl"><button id="nx">اگلی ›</button><button class="go'+(done[K(o)]?" dn":"")+'" id="dn">'+(done[K(o)]?'<i class="tk on">✓</i>الحمدللہ':'<i class="tk"></i>عمل ہو گیا')+'</button><button id="pv">‹ پچھلی</button></div><div class="pos">'+nf(pos)+" / "+nf(tot)+"</div>"}
 function stripHtml(){
  const names=[["فجر",T.f],["ظہر",T.z],["عصر",T.a],["مغرب",T.m],["عشاء",T.i]];const nx=names.find(n=>n[1]>L.min);
  return'<div class="pt">'+names.map(n=>'<div class="'+(nx&&nx[0]===n[0]?"nx":"")+'">'+n[0]+"<b>"+hm(n[1])+"</b></div>").join("")+'<div>تہجد<b>'+hm(T.tj)+"</b></div><div>طلوع<b>"+hm(T.sr)+"</b></div></div>"}
 function viewMain(){
  const P=pool();let h=(mode==="now"?stripHtml():"")+chipsHtml(P);
  const list=inTab(P,tabF);
- h+='<div class="tool"><span>'+(mode==="now"?"اس وقت کی ":"کل ")+nf(list.filter(isT).length)+" سنتیں"+(list.some(o=>o.k==="M")?" + "+nf(list.filter(o=>o.k==="M").length)+" موقع کی":"")+'</span><button id="fm">'+(fmt==="list"?"کارڈ دیکھیں":"فہرست دیکھیں")+"</button></div>";
+ h+='<div class="tool"><span>'+(mode==="now"?"اس وقت کی ":"کل ")+nf(list.filter(isT).length)+" سنتیں"+(list.some(o=>o.k==="M")?" + "+nf(list.filter(o=>o.k==="M").length)+" موقع کی":"")+'</span><div class="vt"><button data-f="card" aria-selected="'+(fmt==="card")+'">▭ کارڈ</button><button data-f="list" aria-selected="'+(fmt==="list")+'">☰ فہرست</button></div>'+"</div>";
  if(!list.length)return h+'<div class="empty">اس وقت اس موضوع کی کوئی سنت نہیں۔<br>اوپر "سب" یا دوسرا ٹیب دیکھیں۔</div>';
  if(fmt==="card"){
   const st=mode==="now"?list.filter(o=>o.k!=="M"):list.slice().sort((a,b)=>a.w-b.w||a.q-b.q);
@@ -235,7 +240,7 @@ function toggleItem(o){const k=K(o);if(done[k])delete done[k];else done[k]=1;sav
 document.addEventListener("click",e=>{
  const sb=e.target.closest(".seg button");if(sb){mode=sb.dataset.m;idx=0;aidx=0;render();$("main").scrollTop=0;return}
  const ch=e.target.closest(".chips button");if(ch){tabF=ch.dataset.t;idx=0;aidx=0;render();return}
- if(e.target.closest("#fm")){fmt=fmt==="list"?"card":"list";render();return}
+ const vb=e.target.closest(".vt button");if(vb){fmt=vb.dataset.f;try{localStorage.setItem("abs-fmt",fmt)}catch(_){}render();return}
  if(e.target.closest("#nx"))return step(1);
  if(e.target.closest("#pv"))return step(-1);
  if(e.target.closest("#dn")){const o=curItem();if(!o)return;toggleItem(o);render();return}
