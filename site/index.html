@@ -102,15 +102,23 @@ main{flex:1;overflow-y:auto;padding:4px 18px 24px}
 
 #dn{display:flex;align-items:center;justify-content:center;gap:10px}.tk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;font:700 15px/1 system-ui;font-style:normal;opacity:.9}.tk.on{background:var(--on);color:var(--acc);border-color:var(--on)}
 .src{font-size:13.5px!important;line-height:2.1!important}.sub{font-size:14px!important}.tool>span{font-size:14px!important}.ref,.pos,.meta{font-size:14px!important}.chips button{font-size:15px!important}.pt div{font-size:13px!important}.vt button{font-size:15px!important}.bdg{font-size:13px!important}
+.pt{margin:0 18px;padding-top:2px}.pt div.cur{background:var(--acc);border-color:var(--acc);color:var(--on)}.pt div.cur b{color:var(--on)}
+.chw{display:flex;align-items:center;gap:4px;margin:0 8px}.chw .chips{flex:1;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px}.chw .chips::-webkit-scrollbar{display:none}
+.sa{flex:none;width:30px;height:34px;border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:10px;font:20px/1 system-ui;cursor:pointer;margin-bottom:4px}
+.rfw{display:block;margin-top:auto;padding-top:6px}.row .rfw{margin-top:2px;padding-top:0}.rf{border:0;background:none;color:var(--gold);font-size:14px;cursor:pointer;padding:2px 0}
+.rf{display:inline-block;margin:0 8px;padding:0 9px!important;border:1px solid var(--line)!important;border-radius:99px;font-size:12.5px!important;line-height:1.6;vertical-align:middle;color:var(--gold)!important;background:var(--card)!important}.rfw{display:none}
+
+header{padding-left:58px!important}.asw{display:flex;gap:4px;margin-inline-start:auto;flex:none}.asw button{border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1.5 var(--ui);padding:2px 10px;border-radius:99px;cursor:pointer}.asw button[aria-selected=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+header{gap:8px!important}.sub{white-space:nowrap;font-size:13px!important}.asw button{padding:2px 8px!important}
 </style></head><body><div id="home"></div><div class="app" id="appA" hidden>
 <header><button class="bk" data-go="" aria-label="ہوم">›</button><div class="ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="arc" cx="24" cy="24" r="20" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="125.7"/></svg><b id="pct">0</b></div>
-<div><h1>علیکم بسنتی</h1><div class="sub" id="sub"></div></div></header>
-<div class="src" style="margin:0 18px 6px;font:11.5px/1.7 var(--ui);color:var(--mute)">ماخذ: <b>علیکم بسنتی</b> (میری سنتوں پر عمل کرو) — مرتب: مفتی عبد الحکیم صاحبؒ، خلیفۂ مفتی محمد شفیعؒ — ناشر: مکتبۃ الاسلام، کراچی — ۱۲۰ صفحات (PDF ایڈیشن، deeneislam.com)۔ ہر آئٹم کا حوالہ اور صفحہ اسی کتاب کے چھپے ہوئے صفحہ نمبر کے مطابق ہے۔</div>
+<div><h1 id="ttl" style="cursor:pointer">علیکم بسنتی <small style="font-size:.55em;opacity:.6">ⓘ</small></h1><div class="sub" id="sub"></div></div><div class="asw"><button data-go="a" aria-selected="true">سنت</button><button data-go="r" aria-selected="false">رزق</button></div></header>
+<div class="pt" id="ptb"></div><div class="src" id="src" hidden style="margin:0 18px 6px;font:11.5px/1.7 var(--ui);color:var(--mute)">ماخذ: <b>علیکم بسنتی</b> (میری سنتوں پر عمل کرو) — مرتب: مفتی عبد الحکیم صاحبؒ، خلیفۂ مفتی محمد شفیعؒ — ناشر: مکتبۃ الاسلام، کراچی — ۱۲۰ صفحات (PDF ایڈیشن، deeneislam.com)۔ ہر آئٹم کا حوالہ اور صفحہ اسی کتاب کے چھپے ہوئے صفحہ نمبر کے مطابق ہے۔</div>
 <div class="seg" role="tablist"><button role="tab" data-m="now">اس وقت</button><button role="tab" data-m="all">سب سنتیں</button><button role="tab" data-m="dash">ڈیش بورڈ</button></div>
 <main id="main"></main></div>
 <div class="app" id="appR" hidden>
 <header><button class="bk" data-go="" aria-label="ہوم">›</button><div class="ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="rarc" cx="24" cy="24" r="20" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.7" stroke-dashoffset="125.7"/></svg><b id="rpct">۰٪</b></div>
-<div><h1>اسبابِ رزق</h1><div class="sub" id="rsub"></div></div></header>
+<div><h1>اسبابِ رزق</h1><div class="sub" id="rsub"></div></div><div class="asw"><button data-go="a" aria-selected="false">سنت</button><button data-go="r" aria-selected="true">رزق</button></div></header>
 <div class="rseg"><button data-rm="d">روزانہ</button><button data-rm="w">ہفتہ وار</button><button data-rm="dash">ڈیش بورڈ</button></div>
 <main id="rmain"></main></div>
 <script>
@@ -200,21 +208,28 @@ function inTab(l,t){return t==="سب"?l:l.filter(o=>o.s===t)}
 function head(){
  const d=Object.keys(done).length;
  $("pct").textContent=nf(d);$("arc").style.strokeDashoffset=125.7*(1-Math.min(1,d/60));
- $("sub").textContent=S.city+" · "+hm(L.min)+" · "+nf(L.d)+"/"+nf(L.m);
+ $("ptb").innerHTML=stripHtml();$("sub").textContent=S.city+" · "+hm(L.min)+" · "+nf(L.d)+"/"+nf(L.m);
  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===mode))}
 const duaHtml=o=>o.d?'<div class="dua" lang="ar">'+o.d.map(x=>"<span>"+x+"</span>").join("")+"</div>":"";
 const badge=o=>o.k==="M"?'<span class="bdg">موقع</span>':o.k==="W"?'<span class="bdg">ہفتہ وار</span>':"";
 function chipsHtml(P){
  const tabs=["سب"].concat(TABS);
- return'<div class="chips">'+tabs.map(t=>{const l=inTab(P,t).filter(isT);const dn=l.filter(o=>done[K(o)]).length;return'<button data-t="'+t+'" aria-selected="'+(t===tabF)+'">'+t+' <small style="font:11px var(--ui);opacity:.8">'+nf(dn)+"/"+nf(l.length)+"</small></button>"}).join("")+"</div>"}
+ return'<div class="chw"><button class="sa" data-sc="1" aria-label="دائیں">›</button><div class="chips">'+tabs.map(t=>{const l=inTab(P,t).filter(isT);const dn=l.filter(o=>done[K(o)]).length;return'<button data-t="'+t+'" aria-selected="'+(t===tabF)+'">'+t+' <small style="font:11px var(--ui);opacity:.8">'+nf(dn)+"/"+nf(l.length)+"</small></button>"}).join("")+'</div><button class="sa" data-sc="-1" aria-label="بائیں">‹</button></div>'}
 function cardHtml(o,pos,tot,tag){
- return'<div class="card" id="card"><div class="meta"><span class="tag">'+tag+'</span><span>'+o.s+'</span></div><div class="txt">'+o.t+badge(o)+"</div>"+duaHtml(o)+'<div class="ref">'+refS(o)+"</div></div>"+
+ return'<div class="card" id="card"><div class="meta"><span class="tag">'+tag+'</span><span>'+o.s+'</span></div><div class="txt">'+o.t+badge(o)+refBtn(o)+"</div>"+duaHtml(o)+refTx(o)+"</div>"+
  '<div class="ctl"><button id="nx">اگلی ›</button><button class="go'+(done[K(o)]?" dn":"")+'" id="dn">'+(done[K(o)]?'<i class="tk on">✓</i>الحمدللہ':'<i class="tk"></i>عمل ہو گیا')+'</button><button id="pv">‹ پچھلی</button></div><div class="pos">'+nf(pos)+" / "+nf(tot)+"</div>"}
-function stripHtml(){
+function stripHtmlOld(){
  const names=[["فجر",T.f],["ظہر",T.z],["عصر",T.a],["مغرب",T.m],["عشاء",T.i]];const nx=names.find(n=>n[1]>L.min);
  return'<div class="pt">'+names.map(n=>'<div class="'+(nx&&nx[0]===n[0]?"nx":"")+'">'+n[0]+"<b>"+hm(n[1])+"</b></div>").join("")+'<div>تہجد<b>'+hm(T.tj)+"</b></div><div>طلوع<b>"+hm(T.sr)+"</b></div></div>"}
+const RFO={};
+function refBtn(o){return refS(o)?'<button class="rf" data-rf="'+o.id+'">'+(RFO[o.id]?"✕":"حوالہ")+'</button>':""}
+function refTx(o){return RFO[o.id]&&refS(o)?'<span class="ref" style="display:block;padding:2px 0 0;margin:0">'+refS(o)+'</span>':""}
+function stripHtml(){
+ const names=[["فجر",T.f],["ظہر",T.z],["عصر",T.a],["مغرب",T.m],["عشاء",T.i]];
+ let ci=-1;names.forEach((n,i)=>{if(n[1]<=L.min)ci=i});if(ci<0)ci=4;const ni=(ci+1)%5;
+ return names.map((n,i)=>'<div class="'+(i===ci?"cur":i===ni?"nx":"")+'">'+n[0]+(i===ci?" · اب":i===ni?" · اگلی":"")+"<b>"+hm(n[1])+"</b></div>").join("")+'<div>تہجد<b>'+hm(T.tj)+"</b></div><div>طلوع<b>"+hm(T.sr)+"</b></div>"}
 function viewMain(){
- const P=pool();let h=(mode==="now"?stripHtml():"")+chipsHtml(P);
+ const P=pool();let h=chipsHtml(P);
  const list=inTab(P,tabF);
  h+='<div class="tool"><span>'+(mode==="now"?"اس وقت کی ":"کل ")+nf(list.filter(isT).length)+" سنتیں"+(list.some(o=>o.k==="M")?" + "+nf(list.filter(o=>o.k==="M").length)+" موقع کی":"")+'</span><div class="vt"><button data-f="card" aria-selected="'+(fmt==="card")+'">▭ کارڈ</button><button data-f="list" aria-selected="'+(fmt==="list")+'">☰ فہرست</button></div>'+"</div>";
  if(!list.length)return h+'<div class="empty">اس وقت اس موضوع کی کوئی سنت نہیں۔<br>اوپر "سب" یا دوسرا ٹیب دیکھیں۔</div>';
@@ -227,9 +242,9 @@ function viewMain(){
  const by={};list.forEach(o=>(by[o.w]=by[o.w]||[]).push(o));
  Object.keys(by).map(Number).sort((a,b)=>a-b).forEach(w=>{
   h+='<div class="grp">'+(SLOTS[w]||"")+"</div>";
-  let lastsg=null;by[w].forEach(o=>{if(w===13&&o.sg&&o.sg!==lastsg){lastsg=o.sg;h+='<div class="grp" style="font-size:12.5px;opacity:.85;margin-top:6px">◦ '+o.sg+'</div>'}h+='<div class="row'+(done[K(o)]?" d":"")+'" data-id="'+o.id+'" role="checkbox" tabindex="0" aria-checked="'+!!done[K(o)]+'"><span class="chk">'+(done[K(o)]?"✓":"")+'</span><span class="tx">'+o.t+badge(o)+duaHtml(o)+'<span class="ref" style="display:block;padding:0">'+refS(o)+"</span></span></div>"})});
+  let lastsg=null;by[w].forEach(o=>{if(w===13&&o.sg&&o.sg!==lastsg){lastsg=o.sg;h+='<div class="grp" style="font-size:12.5px;opacity:.85;margin-top:6px">◦ '+o.sg+'</div>'}h+='<div class="row'+(done[K(o)]?" d":"")+'" data-id="'+o.id+'" role="checkbox" tabindex="0" aria-checked="'+!!done[K(o)]+'"><span class="chk">'+(done[K(o)]?"✓":"")+'</span><span class="tx">'+o.t+badge(o)+refBtn(o)+duaHtml(o)+refTx(o)+"</span></div>"})});
  return h}
-function render(){refresh();head();const m=$("main");m.innerHTML=mode==="set"?viewSet():mode==="dash"?viewDash():viewMain();if(mode==="set")bindSet()}
+function render(){refresh();head();const m=$("main");m.innerHTML=mode==="set"?viewSet():mode==="dash"?viewDash():viewMain();if(mode==="set")bindSet();const sc=document.querySelector(".chips button[aria-selected=true]");if(sc)sc.scrollIntoView({inline:"center",block:"nearest"})}
 function curItem(){
  const P=pool(),list=inTab(P,tabF);
  const st=mode==="now"?list.filter(o=>o.k!=="M"):list.slice().sort((a,b)=>a.w-b.w||a.q-b.q);
@@ -238,6 +253,9 @@ function curItem(){
 function step(d){if(mode==="now")aidx+=d;else idx+=d;render()}
 function toggleItem(o){const k=K(o);if(done[k])delete done[k];else done[k]=1;save()}
 document.addEventListener("click",e=>{
+ if(e.target.closest("#ttl")){const s=$("src");s.hidden=!s.hidden;return}
+ const rf=e.target.closest(".rf");if(rf){RFO[rf.dataset.rf]=!RFO[rf.dataset.rf];const y=$("main").scrollTop;render();$("main").scrollTop=y;return}
+ const sa=e.target.closest(".sa");if(sa){document.querySelector(".chips").scrollBy({left:+sa.dataset.sc*180,behavior:"smooth"});return}
  const sb=e.target.closest(".seg button");if(sb){mode=sb.dataset.m;idx=0;aidx=0;render();$("main").scrollTop=0;return}
  const ch=e.target.closest(".chips button");if(ch){tabF=ch.dataset.t;idx=0;aidx=0;render();return}
  const vb=e.target.closest(".vt button");if(vb){fmt=vb.dataset.f;try{localStorage.setItem("abs-fmt",fmt)}catch(_){}render();return}
